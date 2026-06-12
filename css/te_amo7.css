@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@300;400;600&display=swap');
+
+        :root {
+            --rosa:       #f472b6;
+            --rosa-suave: #fbb6ce;
+            --morado:     #7c3aed;
+            --fondo:      #0d0010;
+            --borde:      rgba(244, 114, 182, 0.2);
+            --texto:      #f0d6f5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        .perfil-header {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            z-index: 100;
+            display: none;
+            background-color: var(--fondo)
+        }
+
+        .perfil-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(124,58,237,0.7), rgba(244,114,182,0.6));
+            border: 1.5px solid rgba(244,114,182,0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 0;
+            margin: 0;
+            color: white;
+        }
+
+        .perfil-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 22px rgba(244,114,182,0.4);
+            background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(244,114,182,0.75));
+        }
+
+        .perfil-dropdown {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: rgba(15, 0, 25, 0.97);
+            border: 1px solid rgba(244,114,182,0.25);
+            border-radius: 14px;
+            padding: 14px 16px;
+            min-width: 190px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+        }
+
+        .perfil-dropdown.abierto {
+            display: block;
+            animation: fadeDown 0.2s ease both;
+        }
+
+        .perfil-nombre {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--rosa-suave);
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .perfil-correo {
+            font-size: 11px;
+            color: rgba(240,214,245,0.45);
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .perfil-separador {
+            height: 1px;
+            background: rgba(244,114,182,0.15);
+            margin-bottom: 10px;
+        }
+
+        .perfil-cerrar {
+            width: 100%;
+            padding: 8px 12px;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(244,114,182,0.2);
+            border-radius: 10px;
+            color: rgba(240,214,245,0.7);
+            font-size: 13px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            margin: 0;
+        }
+
+        .perfil-cerrar:hover {
+            background: rgba(124,58,237,0.3);
+            color: #fff;
+        }
+
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--fondo);
+            background-image:
+                radial-gradient(ellipse 70% 60% at 15% 20%, rgba(124,58,237,0.35) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 85% 75%, rgba(244,114,182,0.2) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(124,58,237,0.08) 0%, transparent 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto);
+            padding: 20px;
+        }
+
+        body::before {
+            content: '✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦';
+            position: fixed;
+            top: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(244,114,182,0.25);
+            letter-spacing: 10px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦';
+            position: fixed;
+            bottom: 16px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(244,114,182,0.25);
+            letter-spacing: 10px;
+            pointer-events: none;
+        }
+
+        .card {
+            background: rgba(18, 0, 30, 0.75);
+            border: 1px solid var(--borde);
+            border-radius: 24px;
+            padding: 40px 36px 36px;
+            width: 100%;
+            max-width: 380px;
+            backdrop-filter: blur(16px);
+            box-shadow:
+                0 0 0 1px rgba(124,58,237,0.12),
+                0 24px 60px rgba(0,0,0,0.55),
+                0 0 80px rgba(124,58,237,0.1);
+            animation: aparecer 0.7s cubic-bezier(0.34,1.2,0.64,1) both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 20%; right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(244,114,182,0.5), transparent);
+        }
+
+        .icono-lock {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.4), rgba(244,114,182,0.3));
+            border: 1px solid rgba(244,114,182,0.25);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 20px rgba(124,58,237,0.3);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--rosa-suave);
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 6px;
+            text-shadow: 0 0 24px rgba(244,114,182,0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .card > p {
+            font-size: 13px;
+            color: rgba(240,214,245,0.45);
+            text-align: center;
+            margin-bottom: 28px;
+            letter-spacing: 0.2px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(244,114,182,0.65);
+            margin-bottom: 7px;
+        }
+
+        .input-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: 12px 44px 12px 16px;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            font-size: 14px;
+            background: rgba(10, 0, 20, 0.6);
+            color: var(--texto);
+            outline: none;
+            font-family: 'Nunito', sans-serif;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            letter-spacing: 2px;
+        }
+
+        .input-wrap input::placeholder {
+            letter-spacing: 0.3px;
+            color: rgba(240,214,245,0.25);
+        }
+
+        .input-wrap input:focus {
+            border-color: rgba(244,114,182,0.5);
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.18), 0 0 16px rgba(244,114,182,0.08);
+        }
+
+        .btn-ojo {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            margin: 0;
+            width: auto;
+            color: rgba(244,114,182,0.35);
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            line-height: 1;
+            border-radius: 6px;
+        }
+
+        .btn-ojo:hover {
+            color: var(--rosa);
+            background: rgba(244,114,182,0.08);
+            box-shadow: none;
+            transform: translateY(-50%);
+        }
+
+        .error {
+            color: #f87171;
+            font-size: 12px;
+            margin-top: 8px;
+            min-height: 18px;
+            text-align: center;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-entrar {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(190,24,93,0.75));
+            color: white;
+            border: 1px solid rgba(244,114,182,0.3);
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-entrar::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .btn-entrar:hover::before { left: 100%; }
+
+        .btn-entrar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(124,58,237,0.45);
+            background: linear-gradient(135deg, rgba(124,58,237,1), rgba(190,24,93,0.9));
+        }
+
+        .btn-entrar:active { transform: translateY(0); }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(24px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }

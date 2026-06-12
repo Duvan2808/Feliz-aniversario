@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis fotos favoritas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            background: #0d0010;
+            overflow-x: hidden;
+            min-height: 100%;
+        }
+
+        body {
+            padding: 24px 16px 40px;
+        }
+
+        .titulo-galeria {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #fbb6ce;
+            text-align: center;
+            font-size: clamp(15px, 4vw, 20px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            text-shadow: 0 0 24px rgba(244,114,182,0.6);
+        }
+        .titulo-galeria::before,
+        .titulo-galeria::after { content: ' ✦ '; color: rgba(244,114,182,0.4); }
+
+        .galeria {
+            columns: 4 130px;
+            column-gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .galeria { columns: 3 90px; column-gap: 6px; }
+            body { padding: 16px 10px 32px; }
+        }
+
+        .galeria img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.7);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            break-inside: avoid;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 8px 28px rgba(244,114,182,0.4);
+            z-index: 1;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a0025; }
+        ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+    </style>
+</head>
+<body>
+    <p class="titulo-galeria">Mis fotos favoritas de ti</p>
+    <div class="galeria">
+        <img src="https://i.imgur.com/sGfAbqQ.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/LOok7Ao.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/1Ley8yD.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/BhN5Dbk.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/dsEATMz.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ZSXXvhq.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/g9gZ5TM.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NdPOJXV.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/m8H7DWB.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/dne6CSi.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/zNPrDuY.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kIwwE2g.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/J2xq6uh.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/KTAIrvU.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/dm0i5Tz.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/SEodtXW.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Zr75Svc.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/FL8Jo0y.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/fkVZcEv.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/cCLpuek.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/GdXFHMF.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/QoP5AH9.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yhxnCwl.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/9cFNoYC.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/U2qClzS.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/M5H1OcM.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/SzuN7ek.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/or7yFSU.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/JI11kKG.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/EGScEzB.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/KjnttOm.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/hVWH5Gp.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/LhTTPtD.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/CPYYXAJ.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Gf0vKb8.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/SaNahcw.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/xWvP82t.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/4xYem5k.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/UJ5vRd8.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/W1v7wh2.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/8ySMYYR.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/JdskQ4J.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/E9qOzga.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/9GJY3D1.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/sQQ895v.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/usaI9XK.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NgjQFoy.jpeg" loading="lazy" alt="">
+    </div>
+</body>
+</html>

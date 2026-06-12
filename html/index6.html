@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos</title>
+    <link rel="stylesheet" href="../css/te_amo3.css">
+    <style>
+        
+        .videos-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 8px 4px 24px;
+        }
+
+        .video-wrap {
+            background: rgba(20, 0, 30, 0.55);
+            border: 1px solid rgba(244,114,182,0.2);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.55);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            height: 520px;
+        }
+
+        .video-wrap:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 0 1px rgba(244,114,182,0.2), 0 14px 40px rgba(124,58,237,0.28);
+        }
+
+        .video-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        
+        .seccion { display: none; }
+        .seccion.activa { display: block; }
+
+        
+        .Videos-favoritas h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #f472b6;
+            font-size: clamp(22px, 4vw, 32px);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(244,114,182,0.4);
+        }
+        .Videos-favoritas h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #f472b6, transparent);
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        
+        @media (max-width: 600px) {
+            body {
+                grid-template-columns: 1fr !important;
+                grid-template-areas: "lateral" "contenido" !important;
+            }
+            .menu-lateral {
+                min-height: unset;
+                padding: 14px 12px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+                border-right: none;
+                border-bottom: 1px solid rgba(244,114,182,0.2);
+            }
+            .menu-lateral h2 { width: 100%; font-size: 15px; margin-bottom: 2px; padding-bottom: 6px; }
+            .Videos { flex-direction: row !important; flex-wrap: wrap; gap: 6px; }
+            .boton-menu { font-size: 12px; padding: 7px 10px; transform: none !important; }
+            .Videos-favoritas { padding: 16px 12px 24px; }
+            .videos-grid {
+                gap: 12px;
+            }
+            .video-wrap {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="menu-lateral">
+        <h2>🎥 Videos</h2>
+        <ul class="Videos">
+            <li>
+                <button class="boton-menu" id="btn-juntos" onclick="mostrar('juntos', this)">
+                    🫶 Videos Juntos
+                </button>
+            </li>
+            <li>
+                <button class="boton-menu activo" id="btn-favoritos" onclick="mostrar('favoritos', this)">
+                    💕 Videos Favoritos
+                </button>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="Videos-favoritas">
+        <h2 id="tituloContenido">Videos Favoritos</h2>
+
+        
+        <div class="seccion activa" id="sec-favoritos">
+            <div class="videos-grid">
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1toOhsvb58E1AZGM6i-Tpo4htBTnj8Uwr/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1icKd_mm54snMG23Q4OkjRff9JMilqHAH/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1cEl8dbyviDFiO14gVi_uc-BQ0DgDzqXT/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1-68NiQ10K1Uvk8UYdNnVkryHdOZSsySr/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1CQ_DcMixeY19cJU5ZdEZ1v0GHTG0YdrH/preview" allowfullscreen></iframe></div>
+            </div>
+        </div>
+
+        
+        <div class="seccion" id="sec-juntos">
+            <div class="videos-grid">
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1EcL692l4nMkky1LcMZsrqajo3I0GhsKR/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1oVO-pQxqy-TuOjGZ-zM-6wQ2Ag3m89ov/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/15D6SAbKmbSYrm3MBDTuLhQi98KXz8c0e/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1BZxw6zWA022l9lFtA36e98v6NDlyAWxL/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1azJCrqKdYVDh4hyfa2MI8Vx-rEXbNMWV/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1DwvVV5a1acGRWIclWfUVNovFOohUvA6L/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1EOlMLDAk4HTeRBvzayaDi_KCIcH-DCcB/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1pMjS0J2b721L6b4AxVizOw0f7lvNBEpO/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1vLR4fhKcUALpbdrOAma8tvoGhHqLap0B/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/19F0uziY63qjryU0F14S2gI1u-1jZ8zO-/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1Ski2rN4_2iZ285FOEb0z3dlF6NMSk5hT/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1BT-067W5IIdwKX0ADpSF07y4YBpSHMXJ/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1SUEBoUL923tFEbUEp7N6eGugWXuLU-SS/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1UhHiCSp2frNVjU42RcgU-iGi1cWsnLrZ/preview" allowfullscreen></iframe></div>
+                <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1FKP7HsijRIXnTP3YozuXpwP7iGhkJ0YQ/preview" allowfullscreen></iframe></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function mostrar(cual, btn) {
+            
+            document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+            document.querySelectorAll('.boton-menu').forEach(b => b.classList.remove('activo'));
+            
+            document.getElementById('sec-' + cual).classList.add('activa');
+            btn.classList.add('activo');
+           
+            const titulos = { juntos: 'Videos Juntos', favoritos: 'Videos Favoritos' };
+            document.getElementById('tituloContenido').textContent = titulos[cual];
+        }
+    </script>
+</body>
+</html>

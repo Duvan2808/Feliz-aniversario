@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi princesa hermosa</title>
+    <link rel="stylesheet" href="../css/te_amo.css">
+</head>
+<body>
+
+    <div class="perfil-header" id="perfilHeader">
+        <button class="perfil-btn" id="perfilBtn" onclick="toggleDropdown()">👤</button>
+        <div class="perfil-dropdown" id="perfilDropdown">
+            <p class="perfil-nombre" id="perfilNombre">—</p>
+            <p class="perfil-correo" id="perfilCorreo">—</p>
+            <div class="perfil-separador"></div>
+            <button class="perfil-cerrar" onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+            <button class="perfil-ver" onclick="verPerfil()">👁️ Ver perfil</button>
+        </div>
+    </div>
+    
+    <p class="titulo-principal">🌸 Para mi princesa hermosa 🌸</p>
+
+    <nav class="barra-botones" aria-label="Navegacion principal">
+        <button class="boton-navegacion activo" data-page="index5.html" data-title="Carta">
+            💌 Carta
+        </button>
+        <button class="boton-navegacion" data-page="index3.html" data-title="Fotos">
+            📸 Fotos
+        </button>
+        <button class="boton-navegacion" data-page="index6.html" data-title="Videos">
+            🎥 Videos
+        </button>
+    </nav>
+
+    <iframe
+        id="marcoPrincipal"
+        class="marco-principal"
+        src="index5.html"
+        title="Contenido seleccionado">
+    </iframe>
+
+    <script src="../js/inicio.js"></script>
+    <script>
+        
+        window.addEventListener('DOMContentLoaded', function () {
+            const sesion = sessionStorage.getItem('usuarioActivo');
+            const header = document.getElementById('perfilHeader');
+            if (sesion && header) {
+                const usuario = JSON.parse(sesion);
+                header.style.display = 'block';
+                const nombreEl = document.getElementById('perfilNombre');
+                const correoEl = document.getElementById('perfilCorreo');
+                const btnEl    = document.getElementById('perfilBtn');
+                if (nombreEl) nombreEl.textContent = usuario.nombre || 'Usuario';
+                if (correoEl) correoEl.textContent = usuario.correo || 'correo@example.com';
+                if (btnEl) {
+                    const iniciales = (usuario.nombre || 'U')
+                        .split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+                    btnEl.textContent = iniciales;
+                }
+            }
+        });
+
+        function toggleDropdown() {
+            document.getElementById('perfilDropdown').classList.toggle('abierto');
+        }
+
+        document.addEventListener('click', function (e) {
+            const header = document.getElementById('perfilHeader');
+            if (header && !header.contains(e.target)) {
+                document.getElementById('perfilDropdown').classList.remove('abierto');
+            }
+        });
+
+        function cerrarSesion() {
+            sessionStorage.removeItem('usuarioActivo');
+            window.location.href = '../index.html';
+        }
+
+        function verPerfil() {
+            window.location.href = '../html/ver_perfil.html';
+        }
+    </script>
+</body>
+</html>

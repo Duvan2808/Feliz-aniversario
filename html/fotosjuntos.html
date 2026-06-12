@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotos Juntos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            background: #0d0010;
+            overflow-x: hidden;
+            min-height: 100%;
+        }
+
+        body {
+            padding: 24px 16px 40px;
+        }
+
+        .titulo-galeria {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #fbb6ce;
+            text-align: center;
+            font-size: clamp(15px, 4vw, 20px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            text-shadow: 0 0 24px rgba(244,114,182,0.6);
+        }
+        .titulo-galeria::before,
+        .titulo-galeria::after { content: ' ✦ '; color: rgba(244,114,182,0.4); }
+
+        
+        .galeria {
+            columns: 4 130px;
+            column-gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .galeria { columns: 3 90px; column-gap: 6px; }
+            body { padding: 16px 10px 32px; }
+        }
+
+        .galeria img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.7);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            break-inside: avoid;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 8px 28px rgba(244,114,182,0.4);
+            z-index: 1;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a0025; }
+        ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+    </style>
+</head>
+<body>
+    <p class="titulo-galeria">Fotos juntos</p>
+    <div class="galeria">
+        <img src="https://i.imgur.com/4xowTg2.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/VblLU06.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yVJnn3k.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/aK6NWU6.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yCoyAj5.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/eLjyeEC.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/SC1Kegu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/aNJZYg8.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ndVtM8F.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/MvsUa7b.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ciZcOvO.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/eoyKur6.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/UzvtheF.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/SjoSCxU.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/gtkX9ob.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/GM6rtao.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/XENyeYd.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/MHl1eQl.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kNdjJ9a.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/y9nYd1Z.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/FpaoQeh.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/l61bkQ5.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/1zegqls.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ODVVYe2.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/6tLmJUV.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/5SH7j50.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/FqnHZS2.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/piUzDdA.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/G9pgHh4.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/EnLA8At.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/USgRN55.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/0rexWSN.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/lQep6i4.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/VzhMdS0.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Lrpnj0P.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/UMAWGdq.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/StivrvU.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/uFYFNQu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/2tIAnU4.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/qtcOllu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/MiVxHKa.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/GDgMZgp.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/xMJUf33.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kDzBagW.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kfKbUr8.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/1pM2i12.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/90zHUYI.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/MOjItir.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kRHFgqu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/9l12L4g.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/WZXZOHq.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Zickhtz.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/KIblTkB.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ua1sR01.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Mj3lojt.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/aTv7m6D.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/uBia85O.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/C02TxEe.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ETt71ch.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/89PWlah.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/QmoL5E2.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/lfwrSI9.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/f1Y2KI3.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/f70iPz2.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/FyBgCIm.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/krtgj93.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/E0bjWos.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yCKgBiw.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/a2yFQcT.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/GOu4z6A.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/PDlAfrS.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/EigrffW.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/UqRUscq.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/FD1exQV.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/OlDD7Bu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Y3pTHGL.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/saJ8KOk.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/xjqeYab.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/VaqIqHR.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/U6hU1kf.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yWwRy4z.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/7JgRimO.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/oUYVZdy.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/HoQLJQp.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/YVjECrC.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/61NGdHV.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/m4CIn2R.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/BxhqAmU.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yAbrDMS.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Kd4ZFhQ.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Zf3eHgu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/VvSq4WY.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/2ZnigDG.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/J5pOPGX.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/S94J99v.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NDWGogE.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/5Xbxc3Y.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/pFXnkTF.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/d53x8Ov.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ITO25Ys.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/35TvEht.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/4nVe4oE.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/h3KuPgT.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/2mNnleO.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/MFKcHBd.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/U80NO37.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/FHxKQxs.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ATfByaG.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/LxrummW.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/eYNUAFF.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/UKOPIam.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/yrjnx2J.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/01dvCXS.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/uOXOmDr.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NllkQ3k.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/jXQPjMC.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/45KDHaX.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/pw4ZGx3.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/exoyBXJ.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/3LzpjSI.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/5Mo1z3a.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/xxlufEM.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kOyZPYh.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/OzaRT1l.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/6t6u7ub.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/qGBGh8B.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/0JoaP6V.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/KIuNBgK.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/2aYjlLt.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/fqQk091.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/P7BfB5B.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ofmp5On.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/PyL2Nln.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/5OGq3fE.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/1sRNHcO.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ovkJsCy.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/K1VPJtZ.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/iVtvkAu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/gUkm5Aw.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/9zj2fMt.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/aPOVrqp.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/RLCLgsa.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/1kh1gNr.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/d0LWho7.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/OCAQHsB.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/LTZt5e3.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/K6Po0FB.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/U8aVzEm.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/BdYyyLK.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/zQiiyj7.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/SfAmqcR.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/lXl43mH.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/DxY8VCW.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/VaZeVsk.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/hfDdNsR.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/KDCKHsG.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/nSNg9M3.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Fec4mCm.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/pIPYKUs.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NpeFhJN.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/xwZhqZS.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/DScUmOQ.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/nVkYcen.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/tdPib7w.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/D5aB8kN.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NlqlgiN.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/BDLJsmT.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/xOvukoG.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/EoJvzLl.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/olch68v.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/DndwrLW.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/6QMiGci.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/vz2kk51.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/jTUolty.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/aOtFsQ4.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/COQRzHY.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Rsw4rM3.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/y0NjFKu.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ofeEHyr.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/Rk7iWFp.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/n5Dh2rs.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/4NXMvIC.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/7iW054t.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/hY2Wt7H.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/fwUftsf.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/kEunoFX.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/WODMAdM.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/8yrvM6r.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/L8AgkFi.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/iVrvzvn.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/NlZNAvM.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/s5FBNfU.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/ByyMkY8.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/jSt3O7M.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/9Gxc9az.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/drGLQAP.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/symtwVI.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/5HXA5YY.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/i51dS9E.jpeg" loading="lazy" alt="">
+        <img src="https://i.imgur.com/doQL3kO.jpeg" loading="lazy" alt="">
+    </div>
+</body>
+</html>

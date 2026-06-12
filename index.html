@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="./css/te_amo6.css">
+</head>
+<body>
+
+    <div class="perfil-header" id="perfilHeader">
+        <button class="perfil-btn" id="perfilBtn" onclick="toggleDropdown()">👤</button>
+        <div class="perfil-dropdown" id="perfilDropdown">
+            <p class="perfil-nombre" id="perfilNombre">—</p>
+            <p class="perfil-correo" id="perfilCorreo">—</p>
+            <div class="perfil-separador"></div>
+            <button class="perfil-cerrar" onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div id="cardAuth" class="card">
+
+        <div class="tabs">
+            <button class="tab activo" id="tabLogin" onclick="cambiarTab('login')">Iniciar sesión</button>
+            <button class="tab" id="tabRegistro" onclick="cambiarTab('registro')">Crear cuenta</button>
+        </div>
+
+        <div id="panel-login">
+            <h2>🔒 Acceso restringido</h2>
+            <p>Ingresa tus datos para continuar</p>
+
+            <div class="campo">
+                <label>Correo</label>
+                <input type="email" id="login-correo" placeholder="tu@correo.com"
+                    onkeydown="if(event.key==='Enter') iniciarSesion()" />
+            </div>
+
+            <div class="campo">
+                <label>Contraseña</label>
+                <div class="input-wrap">
+                    <input type="password" id="login-pass" placeholder="Contraseña"
+                        onkeydown="if(event.key==='Enter') iniciarSesion()" />
+                    <button class="btn-ojo" type="button" onclick="toggleOjo('login-pass', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p class="error" id="error-login"></p>
+            <button type="submit" onclick="iniciarSesion()">Entrar </button>
+        </div>
+
+        <div id="panel-registro">
+            <h2>✨ Crea tu cuenta</h2>
+            <p>Solo toma un momento</p>
+
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="reg-nombre" placeholder="Tu nombre" />
+            </div>
+
+            <div class="campo">
+                <label>Correo</label>
+                <input type="email" id="reg-correo" placeholder="tu@correo.com" />
+            </div>
+
+            <div class="campo">
+                <label>Contraseña</label>
+                <div class="input-wrap">
+                    <input type="password" id="reg-pass" placeholder="Crea una contraseña" />
+                    <button class="btn-ojo" type="button" onclick="toggleOjo('reg-pass', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p class="error" id="error-registro"></p>
+            <p class="exito" id="exito-registro"></p>
+            <button type="submit" onclick="registrar()">Crear cuenta </button>
+        </div>
+
+    </div>
+
+    <div id="contenido" class="card" style="display:none;">
+        <h2>Bienvenida mi niña hermosa 🌸</h2>
+    </div>
+
+    <script>
+
+        function cambiarTab(tab) {
+            document.getElementById('panel-login').style.display    = tab === 'login'    ? 'block' : 'none';
+            document.getElementById('panel-registro').style.display = tab === 'registro' ? 'block' : 'none';
+            document.getElementById('tabLogin').classList.toggle('activo',   tab === 'login');
+            document.getElementById('tabRegistro').classList.toggle('activo', tab === 'registro');
+            document.getElementById('error-login').textContent = '';
+            document.getElementById('error-registro').textContent = '';
+            document.getElementById('exito-registro').textContent = '';
+        }
+
+        function toggleOjo(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const svg = btn.querySelector('svg');
+            if (input.type === 'password') {
+                input.type = 'text';
+                svg.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23" stroke-linecap="round"/>
+                `;
+            } else {
+                input.type = 'password';
+                svg.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+        }
+
+        function registrar() {
+            const nombre  = document.getElementById('reg-nombre').value.trim();
+            const correo  = document.getElementById('reg-correo').value.trim();
+            const pass    = document.getElementById('reg-pass').value;
+            const errEl   = document.getElementById('error-registro');
+            const exitoEl = document.getElementById('exito-registro');
+            errEl.textContent = ''; exitoEl.textContent = '';
+
+            if (!nombre)           return errEl.textContent = 'Ingresa tu nombre.';
+            if (!correo || !correo.includes('@')) return errEl.textContent = 'Ingresa un correo válido.';
+            if (pass.length < 6)   return errEl.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '{}');
+            if (usuarios[correo])  return errEl.textContent = 'Ya existe una cuenta con ese correo.';
+
+            usuarios[correo] = { nombre, pass };
+            localStorage.setItem('usuarios', JSON.stringify(usuarios));
+
+            exitoEl.textContent = '¡Cuenta creada! Ya puedes iniciar sesión ';
+            document.getElementById('reg-nombre').value = '';
+            document.getElementById('reg-correo').value = '';
+            document.getElementById('reg-pass').value = '';
+
+            setTimeout(() => cambiarTab('login'), 1600);
+        }
+
+        function iniciarSesion() {
+            const correo = document.getElementById('login-correo').value.trim();
+            const pass   = document.getElementById('login-pass').value;
+            const errEl  = document.getElementById('error-login');
+            errEl.textContent = '';
+
+            if (pass === correo) {
+                entrar({ nombre: 'Mi niña hermosa', correo: '' });
+                return;
+            }
+
+            if (!correo) return errEl.textContent = 'Ingresa tu correo.';
+            if (!pass)   return errEl.textContent = 'Ingresa tu contraseña.';
+
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '{}');
+            const usuario = usuarios[correo];
+
+            if (!usuario)         return errEl.textContent = 'No existe una cuenta con ese correo.';
+            if (usuario.pass !== pass) return errEl.textContent = 'Contraseña incorrecta, intenta de nuevo.';
+
+            entrar({ nombre: usuario.nombre, correo });
+        }
+
+        function entrar(usuario) {
+            sessionStorage.setItem('usuarioActivo', JSON.stringify(usuario));
+            document.getElementById('cardAuth').style.display = 'none';
+
+            const header = document.getElementById('perfilHeader');
+            header.style.display = 'block';
+            document.getElementById('perfilNombre').textContent = usuario.nombre || 'Usuario';
+            document.getElementById('perfilCorreo').textContent = usuario.correo || '';
+
+            const iniciales = (usuario.nombre || 'U').split(' ').map(p => p[0]).join('').toUpperCase().slice(0,2);
+            document.getElementById('perfilBtn').textContent = iniciales;
+
+            window.location.href = 'html/index1.html';
+        }
+
+        function cerrarSesion() {
+            sessionStorage.removeItem('usuarioActivo');
+            document.getElementById('perfilHeader').style.display = 'none';
+            document.getElementById('cardAuth').style.display = 'block';
+            document.getElementById('perfilDropdown').classList.remove('abierto');
+            document.getElementById('login-correo').value = '';
+            document.getElementById('login-pass').value = '';
+        }
+
+        function toggleDropdown() {
+            document.getElementById('perfilDropdown').classList.toggle('abierto');
+        }
+
+        document.addEventListener('click', function(e) {
+            const header = document.getElementById('perfilHeader');
+            if (!header.contains(e.target)) {
+                document.getElementById('perfilDropdown').classList.remove('abierto');
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const sesion = sessionStorage.getItem('usuarioActivo');
+            if (sesion) {
+                const usuario = JSON.parse(sesion);
+                document.getElementById('cardAuth').style.display = 'none';
+                const header = document.getElementById('perfilHeader');
+                header.style.display = 'block';
+                document.getElementById('perfilNombre').textContent = usuario.nombre || 'Usuario';
+                document.getElementById('perfilCorreo').textContent = usuario.correo || '';
+                const iniciales = (usuario.nombre || 'U').split(' ').map(p => p[0]).join('').toUpperCase().slice(0,2);
+                document.getElementById('perfilBtn').textContent = iniciales;
+                document.getElementById('contenido').style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>

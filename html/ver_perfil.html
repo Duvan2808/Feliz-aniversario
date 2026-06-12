@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" href="../css/ver_perfil.css">
+</head>
+<body>
+
+    <div class="estrellas" id="estrellas"></div>
+
+    <div class="perfil-wrapper">
+
+        <button class="volver-btn" onclick="window.history.back()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Volver
+        </button>
+
+        <div class="perfil-card">
+
+            <!-- Avatar -->
+            <div class="avatar-ring">
+                <div class="avatar" id="avatarCirculo">?</div>
+            </div>
+
+            <!-- Nombre y correo -->
+            <h1 class="perfil-nombre" id="perfilNombre">—</h1>
+            <p class="perfil-correo" id="perfilCorreo">—</p>
+
+            <div class="separador"></div>
+
+            <!-- Info detalle -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-icon">✨</span>
+                    <div>
+                        <p class="info-label">Nombre completo</p>
+                        <p class="info-valor" id="infoNombre">—</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">💌</span>
+                    <div>
+                        <p class="info-label">Correo</p>
+                        <p class="info-valor" id="infoCorreo">—</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🌸</span>
+                    <div>
+                        <p class="info-label">Estado</p>
+                        <p class="info-valor estado-activo">Sesión activa</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">💖</span>
+                    <div>
+                        <p class="info-label">Tipo de cuenta</p>
+                        <p class="info-valor">Especial </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="separador"></div>
+
+            
+            <button class="btn-cerrar" onclick="cerrarSesion()">
+                🚪 Cerrar sesión
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        window.addEventListener('DOMContentLoaded', function () {
+            const sesion = sessionStorage.getItem('usuarioActivo');
+            if (sesion) {
+                const usuario = JSON.parse(sesion);
+                const nombre  = usuario.nombre || 'Mi niña hermosa';
+                const correo  = usuario.correo  || '';
+
+                document.getElementById('perfilNombre').textContent = nombre;
+                document.getElementById('perfilCorreo').textContent = correo || 'Cuenta especial 💜';
+                document.getElementById('infoNombre').textContent   = nombre;
+                document.getElementById('infoCorreo').textContent   = correo || '—';
+
+                const iniciales = nombre.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+                document.getElementById('avatarCirculo').textContent = iniciales;
+            } else {
+                window.location.href = '../index.html';
+            }
+        });
+
+        function cerrarSesion() {
+            sessionStorage.removeItem('usuarioActivo');
+            window.location.href = '../index.html';
+        }
+
+        const cont = document.getElementById('estrellas');
+        for (let i = 0; i < 60; i++) {
+            const s = document.createElement('span');
+            s.style.cssText = `
+                position:absolute;
+                width:${Math.random()*2+1}px;
+                height:${Math.random()*2+1}px;
+                background:rgba(244,114,182,${Math.random()*0.5+0.2});
+                border-radius:50%;
+                top:${Math.random()*100}%;
+                left:${Math.random()*100}%;
+                animation: twinkle ${Math.random()*3+2}s ease-in-out infinite alternate;
+                animation-delay:${Math.random()*3}s;
+            `;
+            cont.appendChild(s);
+        }
+    </script>
+</body>
+</html>

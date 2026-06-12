@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link href="../css/te_amo7.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="perfil-header" id="perfilHeader">
+        <button class="perfil-btn" id="perfilBtn" onclick="toggleDropdown()">👤</button>
+        <div class="perfil-dropdown" id="perfilDropdown">
+            <p class="perfil-nombre" id="perfilNombre">—</p>
+            <p class="perfil-correo" id="perfilCorreo">—</p>
+            <div class="perfil-separador"></div>
+            <button class="perfil-cerrar" onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div id="login" class="card">
+        <div class="icono-lock">🔒</div>
+        <h2>Acceso restringido</h2>
+        <p>Ingresa la contraseña para continuar</p>
+
+        <div class="campo">
+            <label>Contraseña</label>
+            <div class="input-wrap">
+                <input
+                    type="password"
+                    id="pass-input"
+                    placeholder="Escribe aquí..."
+                    onkeydown="if(event.key==='Enter') verificar()"
+                />
+                <button class="btn-ojo" onclick="toggleVer()" type="button" title="Mostrar/ocultar contraseña">
+                    <svg id="icono-ojo" xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <p class="error" id="error"></p>
+        <button class="btn-entrar" onclick="verificar()">Entrar </button>
+    </div>
+
+    <script>
+        const CONTRASENA = "18062025";
+
+        function verificar() {
+            const input = document.getElementById("pass-input").value;
+            if (input === CONTRASENA) {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("perfilHeader").style.display = "block";
+                window.location.href = "index2.html";
+            } else {
+                document.getElementById("error").textContent = "Contraseña incorrecta, intenta de nuevo NUV.";
+                document.getElementById("pass-input").value = "";
+                document.getElementById("pass-input").focus();
+            }
+        }
+
+        function toggleDropdown() {
+            document.getElementById('perfilDropdown').classList.toggle('abierto');
+        }
+
+        document.addEventListener('click', function(e) {
+            const header = document.getElementById('perfilHeader');
+            if (!header.contains(e.target)) {
+                document.getElementById('perfilDropdown').classList.remove('abierto');
+            }
+        });
+
+        function toggleVer() {
+            const input = document.getElementById("pass-input");
+            const icono = document.getElementById("icono-ojo");
+            if (input.type === "password") {
+                input.type = "text";
+                icono.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23" stroke-linecap="round"/>
+                `;
+            } else {
+                input.type = "password";
+                icono.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
